@@ -181,14 +181,49 @@
     .course-mode .course-back {
       display: block;
     }
+
+    /* 通常はマップ用ボタンを隠す */
+    .map-back {
+      display: none;
+    }
+
+    /* マップから来たとき */
+    .map-mode .route-back,
+    .map-mode .course-back {
+      display: none;
+    }
+
+    .map-mode .map-back {
+      display: block;
+    }
+
+
+    /* 通常はマップ用ボタンを隠す */
+    .map-back {
+      display: none;
+    }
+
+    /* マップから来た場合 */
+    .map-mode .route-back,
+    .map-mode .course-back {
+      display: none;
+    }
+
+    .map-mode .map-back {
+      display: block;
+    }
+
   </style>
 
   <script>
-    // 遺跡紹介から来た場合だけ探索モードにする
+    // どこから来たかを確認
     const params = new URLSearchParams(window.location.search);
+    const from = params.get("from");
 
-    if (params.get("from") === "course") {
+    if (from === "course") {
       document.documentElement.classList.add("course-mode");
+    } else if (from === "map") {
+      document.documentElement.classList.add("map-mode");
     }
   </script>
 </head>
@@ -299,28 +334,36 @@
         遺跡紹介に戻る
       </a>
 
+      <!-- マップから来た場合 -->
+      <a href="map.html" class="back-button map-back">
+       マップに戻る
+      </a>
+
+
     </div>
   </main>
 
-  <script>
-    // おすすめルートから来た場合は元のルートに戻る
-    const backButton = document.getElementById("back-to-route");
 
-    try {
-      const previousPage = new URL(document.referrer);
+<script>
+  // おすすめルートから来た場合は元のルートに戻る
+  const backButton = document.getElementById("back-to-route");
 
-      if (previousPage.origin === window.location.origin) {
-        const fileName = previousPage.pathname.split("/").pop();
+  try {
+    const previousPage = new URL(document.referrer);
 
-        if (fileName === "route-potter.html") {
-          backButton.href = "route-potter.html";
-        } else if (fileName === "route-priest.html") {
-          backButton.href = "route-priest.html";
-        }
+    if (previousPage.origin === window.location.origin) {
+      const fileName = previousPage.pathname.split("/").pop();
+
+      if (fileName === "route-potter.html") {
+        backButton.href = "route-potter.html";
+      } else if (fileName === "route-priest.html") {
+        backButton.href = "route-priest.html";
       }
-    } catch (error) {
-      // 直接開いた場合は司祭者ルートに戻る
     }
-  </script>
+  } catch (error) {
+    // 直接開いた場合は司祭者ルートに戻る
+  }
+</script>
+
 </body>
 </html>

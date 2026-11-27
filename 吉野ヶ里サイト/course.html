@@ -43,9 +43,11 @@
     }
 
     .intro-image {
-      display: block;
-      width: 100%;
-      height: auto;
+        display: block;
+        width: 100%;
+        height: 135vh;
+        object-fit: cover;
+        object-position: center;
     }
 
     .intro-text {
@@ -64,14 +66,46 @@
 
     /* 右側の文字 */
     .intro-text-right {
-      top: 20%;
+      top: 7%;
       right: 15%;
     }
 
     /* 中央寄りの文字 */
     .intro-text-center {
-      top: 32%;
-      right: 43%;
+      top: 24%;
+      right: 35%;
+    }
+
+    /* 縦書き文字のフェードイン */
+    .intro-text {
+     animation: introTextFade 1.0s ease-out both;
+    }
+
+    /* 右側の文字が先に現れる */
+    .intro-text-right {
+      animation-delay: 0.5s;
+    }
+
+    /* 中央の文字が少し遅れて現れる */
+    .intro-text-center {
+      animation-delay: 1.3s;
+    }
+
+    @keyframes introTextFade {
+      from {
+       opacity: 0;
+       transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-text {
+    animation: none;
+      }
     }
 
     /* 施設紹介エリア */
@@ -80,7 +114,7 @@
     }
 
     .spot {
-      margin: 45px 0 95px;
+      margin:15px 0 30px;
     }
 
     .spot:last-child {
@@ -109,13 +143,13 @@
       border-radius: 35px;
     }
 
-    .spot-name {
-      margin: 16px 0 5px;
-      text-align: center;
-      font-size: clamp(22px, 6vw, 30px);
-      font-weight: 500;
-      letter-spacing: 0.1em;
-    }
+   .spot-name {
+        margin: 0px 0 5px;
+        text-align: center;
+        font-size: clamp(22px, 6vw, 30px);
+        font-weight: 500;
+        letter-spacing: 0.1em;
+  }
 
     .spot-description {
       margin: 0;

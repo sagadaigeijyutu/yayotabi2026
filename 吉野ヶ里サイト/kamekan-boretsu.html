@@ -181,15 +181,36 @@
     .course-mode .course-back {
       display: block;
     }
+
+    /* 通常はマップ用ボタンを隠す */
+    .map-back {
+      display: none;
+    }
+
+    /* マップから来たとき */
+    .map-mode .route-back,
+    .map-mode .course-back {
+      display: none;
+    }
+
+    .map-mode .map-back {
+      display: block;
+    }    
+
   </style>
 
   <script>
+    // ページが描画される前に表示モードを決定
     const params = new URLSearchParams(window.location.search);
+    const from = params.get("from");
 
-    if (params.get("from") === "course") {
-      document.documentElement.classList.add("course-mode");
+    if (from === "course") {
+     document.documentElement.classList.add("course-mode");
+    } else if (from === "map") {
+    document.documentElement.classList.add("map-mode");
     }
   </script>
+
 </head>
 
 <body>
@@ -298,6 +319,12 @@
       <a href="course.html" class="back-button course-back">
         遺跡紹介に戻る
       </a>
+
+      <!-- マップから来た場合 -->
+      <a href="map.html" class="back-button map-back">
+       マップに戻る
+      </a>
+
 
     </div>
   </main>

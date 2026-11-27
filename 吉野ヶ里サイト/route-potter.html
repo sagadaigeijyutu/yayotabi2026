@@ -92,6 +92,25 @@
       border-radius: 30px;
     }
 
+    /* 写真の右下に「詳しく見る」を表示 */
+.spot-photo {
+  position: relative;
+}
+
+     .spot-more {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        padding: 8px 14px;
+        background: rgba(255, 255, 255, 0.88);
+        color: #627a4d;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        pointer-events: none;
+     }
+
     .spot-name {
       margin: 15px 0 4px;
       font-size: clamp(26px, 7vw, 36px);
@@ -212,11 +231,14 @@
         <a href="naka-mura.html" class="spot-link"
            aria-label="中のムラの紹介を見る">
 
-          <img
-            src="images/nakanomura.jpg"
-            alt="中のムラの写真"
-            class="spot-image"
-          >
+          <div class="spot-photo">
+            <img
+              src="images/nakanomura.jpg"
+              alt="中のムラの写真"
+              class="spot-image"
+            >
+            <span class="spot-more">詳しく見る →</span>
+          </div>
 
         </a>
 
@@ -251,11 +273,14 @@
       <a href="kura-to-ichi.html" class="spot-link"
          aria-label="倉と市の紹介を見る">
 
-        <img
-          src="images/kuratoichi.jpg"
-          alt="倉と市の写真"
-          class="spot-image"
-        >
+        <div class="spot-photo">
+          <img
+            src="images/kuratoichi.jpg"
+            alt="倉と市の写真"
+            class="spot-image"
+          >
+          <span class="spot-more">詳しく見る →</span>
+        </div>
 
         <h2 class="spot-name">② 倉と市</h2>
       </a>

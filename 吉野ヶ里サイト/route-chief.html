@@ -166,6 +166,25 @@
       aspect-ratio: 1 / 1.08;
     }
 
+    /* 写真の右下に「詳しく見る」を表示 */
+    .spot-photo {
+     position: relative;
+    }
+
+    .spot-more {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #944008;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      pointer-events: none;
+    }
+
     .spot-second .spot-description {
       margin-top: 15px;
       text-align: center;
@@ -212,11 +231,14 @@
       <a href="kita-funkyubo.html" class="spot-link"
          aria-label="北墳丘墓の紹介を見る">
 
-        <img
-          src="images/kita-funkyubo.jpg"
-          alt="北墳丘墓の写真"
-          class="spot-image"
-        >
+        <div class="spot-photo">
+          <img
+            src="images/kita-funkyubo.jpg"
+            alt="北墳丘墓の写真"
+            class="spot-image"
+          >
+          <span class="spot-more">詳しく見る →</span>
+        </div>
 
         <h2 class="spot-name">① 北墳丘墓</h2>
       </a>
@@ -254,11 +276,14 @@
         <a href="minami-naikaku.html" class="spot-link"
            aria-label="南内郭の紹介を見る">
 
-          <img
-            src="images/minami-naikaku.jpg"
-            alt="南内郭の写真"
-            class="spot-image"
-          >
+          <div class="spot-photo">
+            <img
+              src="images/minami-naikaku.jpg"
+              alt="南内郭の写真"
+              class="spot-image"
+            >
+            <span class="spot-more">詳しく見る →</span>
+          </div>
 
         </a>
 
@@ -277,7 +302,7 @@
     <a href="menu.html" class="back-button">
       メニューに戻る
     </a>
-    
+
   </main>
 </body>
 </html>

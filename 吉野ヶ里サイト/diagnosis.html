@@ -104,12 +104,12 @@
 
     .start-screen h1 {
       margin: 0;
-      font-size: 27px;
+      font-size: 35px;
       font-weight: 500;
     }
 
     .english-title {
-      font-size: 13px;
+      font-size: 15px;
       margin-top: 5px;
     }
 
@@ -142,7 +142,7 @@
 
     .intro-item p {
       margin: 0;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.6;
     }
 
@@ -160,7 +160,7 @@
 
     .notice {
       margin-top: 35px;
-      font-size: 9px;
+      font-size: 11px;
       color: #aaa;
     }
 
@@ -173,9 +173,9 @@
     }
 
     .question-header {
-      height: 54svh;
-      min-height: 320px;
-      padding: 11vh 8% 35px;
+      height: 43svh;
+      min-height: 260px;
+      padding: 6vh 8% 35px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -183,9 +183,10 @@
 
     .question-text {
       text-align: center;
-      font-size: 18px;
+      font-size: 22px;
       line-height: 2;
       margin: auto 0;
+      white-space: pre-line;
     }
 
     .question-number {
@@ -222,14 +223,14 @@
     .choice-button {
       display: block;
       width: 100%;
-      min-height: 67px;
-      padding: 18px 10%;
+      min-height: 60px;
+      padding: 14px 10%;
       border: none;
       border-bottom: 2px solid #e1e1e1;
       background: transparent;
       color: #71665f;
       text-align: left;
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1.5;
     }
 
@@ -295,8 +296,12 @@
     }
 
     .result-title {
-      font-size: 35px;
-      margin: 0;
+      font-size: clamp(48px, 13vw, 64px);
+     font-weight: 500;
+     letter-spacing: 0.2em;
+     color: white;
+     margin: 0;
+     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
     }
 
     .character-wrap {
@@ -378,10 +383,6 @@
     @media (max-width: 380px) {
       .result-subtitle {
         font-size: 17px;
-      }
-
-      .result-title {
-        font-size: 31px;
       }
 
       .result-card h2 {
@@ -503,7 +504,7 @@
 
     const questions = [
       {
-        text: "一つのテーマを話し合って発表する時、あなたはどうする？",
+        text: "一つのテーマを話し合って発表する時、\nあなたはどうする？",
         choices: [
           { text: "A. 話し合ったことを最後にみんなの前で発表する", scores: [10, 8, 1, 1] },
           { text: "B. 話し合いを進めたり、みんなに声をかけたりする", scores: [10, 4, 5, 3] },
@@ -513,7 +514,7 @@
         ]
       },
       {
-        text: "友達同士が喧嘩している時、どう対応する？",
+        text: "友達同士が喧嘩している時、\nどう対応する？",
         choices: [
           { text: "A. 2人で話し合わせて解決策を探す", scores: [10, 5, 5, 3] },
           { text: "B. 1人1人の話を個別に聞き、仲直りできるように導く", scores: [5, 10, 5, 4] },
@@ -588,12 +589,13 @@
           "派手に目立つよりも、自分の技術や知識を磨き、より良いものを生み出すことに喜びを感じます。\n\n" +
           "細かな工夫や改善を積み重ねることで、大きな成果を生み出せる人です。"
       },
+      
       {
         name: "農民",
         subtitle: "村を支える、縁の下の力持ち",
         image: "images/farmer.png",
-        background: "#c9958d",
-        color: "#985047",
+        background: "#d9ada6",
+        color: "#814e48",
         description:
           "あなたは、毎日の努力を積み重ねられる堅実なタイプです。\n\n" +
           "派手さはなくても、任されたことを最後までやり遂げる責任感があります。\n\n" +

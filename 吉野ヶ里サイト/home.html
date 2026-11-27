@@ -17,12 +17,15 @@
     }
 
     .title-screen {
+      position: relative;
       width: 100%;
       min-height: 100svh;
       display: flex;
       justify-content: center;
       align-items: center;
       cursor: pointer;
+      overflow: hidden;
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
     .title-screen img {
@@ -31,16 +34,96 @@
       max-width: 500px;
       height: auto;
     }
+
+    /* タップ案内 */
+    .tap-guide {
+      position: absolute;
+      bottom: 35%;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #51443f;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+      text-align: center;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    .tap-guide span {
+      display: block;
+      font-size: 11px;
+      font-weight: normal;
+      margin-top: 8px;
+      letter-spacing: 0.2em;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* タップ後 */
+    .title-screen.fade-out {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .title-screen {
+        transition: none;
+      }
+
+      .tap-guide {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
 <body>
-  <main class="title-screen"
-        onclick="location.href='menu.html'">
+  <main class="title-screen" id="titleScreen"
+        role="button" tabindex="0"
+        aria-label="タップして旅をはじめる">
 
     <img src="images/title.png"
          alt="吉野ヶ里トラベルマップ やよたび">
 
+    <div class="tap-guide">
+      タップして旅をはじめる
+      <span>TAP TO START</span>
+    </div>
+
   </main>
+
+  <script>
+    const titleScreen = document.getElementById("titleScreen");
+    let transitioning = false;
+
+    function startJourney() {
+      if (transitioning) return;
+      transitioning = true;
+
+      titleScreen.classList.add("fade-out");
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      setTimeout(() => {
+        location.href = "menu.html";
+      }, reduceMotion ? 0 : 800);
+    }
+
+    titleScreen.addEventListener("click", startJourney);
+
+    titleScreen.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        startJourney();
+      }
+    });
+  </script>
 </body>
 </html>

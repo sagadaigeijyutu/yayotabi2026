@@ -92,6 +92,25 @@
       border-radius: 30px;
     }
 
+    /* 写真の右下に「詳しく見る」を表示 */
+.spot-photo {
+  position: relative;
+}
+
+    .spot-more {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #644f77;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      pointer-events: none;
+    }
+
     .spot-name {
       margin: 15px 0 4px;
       font-size: clamp(26px, 7vw, 36px);
@@ -214,11 +233,14 @@
       <a href="kamekan-boretsu.html" class="spot-link"
          aria-label="甕棺墓列の紹介を見る">
 
+      <div class="spot-photo">
         <img
           src="images/kame-boretsu.jpg"
           alt="甕棺墓列の写真"
           class="spot-image"
         >
+        <span class="spot-more">詳しく見る →</span>
+      </div>
 
         <h2 class="spot-name">① 甕棺墓列</h2>
       </a>
@@ -256,11 +278,14 @@
         <a href="naka-mura.html" class="spot-link"
            aria-label="中のムラの紹介を見る">
 
-          <img
-            src="images/nakanomura.jpg"
-            alt="中のムラの写真"
-            class="spot-image"
-          >
+          <div class="spot-photo">
+            <img
+              src="images/nakanomura.jpg"
+              alt="中のムラの写真"
+              class="spot-image"
+            >
+            <span class="spot-more">詳しく見る →</span>
+          </div>
 
         </a>
 

@@ -91,6 +91,24 @@
       object-fit: cover;
       border-radius: 30px;
     }
+    /* 写真の右下に「詳しく見る」を表示 */
+    .spot-photo {
+      position: relative;
+    }
+
+    .spot-more {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #814e48;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      pointer-events: none;
+    }
 
     .spot-name {
       margin: 15px 0 4px;
@@ -214,11 +232,15 @@
         <a href="kita-naikaku.html" class="spot-link"
            aria-label="北内郭の紹介を見る">
 
-          <img
-            src="images/kita-naikaku.jpg"
-            alt="北内郭の写真"
-            class="spot-image"
-          >
+          <div class="spot-photo">
+            <img
+              src="images/kita-naikaku.jpg"
+              alt="北内郭の写真"
+              class="spot-image"
+            >
+            <span class="spot-more">詳しく見る →</span>
+          </div>
+</div>
 
         </a>
 
@@ -253,11 +275,14 @@
       <a href="minami-mura.html" class="spot-link"
          aria-label="南のムラの紹介を見る">
 
-        <img
-          src="images/minaminomura.jpg"
-          alt="南のムラの写真"
-          class="spot-image"
-        >
+          <div class="spot-photo">
+            <img
+              src="images/minaminomura.jpg"
+              alt="南のムラの写真"
+              class="spot-image"
+            >
+            <span class="spot-more">詳しく見る →</span>
+          </div>
 
         <h2 class="spot-name">② 南のムラ</h2>
       </a>

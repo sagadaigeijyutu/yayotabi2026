@@ -1,54 +1,259 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>マップ</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>吉野ヶ里マップ | やよたび</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f7f7f7;
+      font-family: "Kiwi Maru", sans-serif;
+      color: #51443f;
+    }
+
+    .map-page {
+      width: 100%;
+      max-width: 500px;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 45px 3% 65px;
+      background: #f5efe6;
+    }
+
+    .page-title {
+      margin: 0;
+      text-align: center;
+      font-size: 27px;
+      font-weight: 500;
+    }
+
+    .page-subtitle {
+      margin: 10px 0 30px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* 地図本体 */
+    .map-container {
+      position: relative;
+      width: 100%;
+    }
+
+    .map-image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* タップできるピン */
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 7px 10px;
+      border: 2px solid white;
+      border-radius: 20px;
+      background: #985047;
+      color: white;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 3px 7px #0003;
+    }
+
+    .map-pin:focus-visible {
+      outline: 3px solid #51443f;
+      outline-offset: 3px;
+    }
+
+    /* 地図の位置に合わせた仮配置 */
+    .pin-funkyubo  { top: 9%; left: 73%; }
+    .pin-kamekan   { top: 18%; left: 70%; }
+    .pin-kita      { top: 25%; left: 68%; }
+    .pin-naka      { top: 27%; left: 37%; }
+    .pin-minami    { top: 46%; left: 41%; }
+    .pin-kura      { top: 52%; left: 18%; }
+    .pin-mura      { top: 81%; left: 40%; }
+
+    /* 施設紹介カード */
+    .spot-card {
+      margin: 25px 3% 0;
+      padding: 22px;
+      background: white;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 3px 12px #0001;
+    }
+
+    .spot-card[hidden] {
+      display: none;
+    }
+
+    .spot-card h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .spot-card p {
+      margin: 0 0 20px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .detail-button {
+      display: inline-block;
+      padding: 12px 28px;
+      background: #985047;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 14px;
+    }
+
+    .back-button {
+      display: block;
+      width: fit-content;
+      margin: 45px auto 0;
+      padding: 12px 28px;
+      border: 1px solid #71665f;
+      border-radius: 30px;
+      color: #71665f;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .map-page {
+        animation: fadeIn 0.8s ease-out both;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <main class="map-page">
 
-<div class="page map-page">
+    <h1 class="page-title">吉野ヶ里マップ</h1>
+    <p class="page-subtitle">
+      気になる場所をタップしてみよう！
+    </p>
 
-  <a href="index.html" class="back-link">← トップへ戻る</a>
+    <div class="map-container">
 
-  <h1 class="map-title">吉野ヶ里遺跡マップ</h1>
-  <p class="map-lead">気になるエリアをタップしてみよう！</p>
+      <img
+        src="images/yoshinogari-map.png"
+        alt="吉野ヶ里遺跡の全体マップ"
+        class="map-image"
+      >
 
-  <div class="map-container">
-    <img src="image/map.png" alt="吉野ヶ里遺跡マップ" class="map-image">
+      <button class="map-pin pin-funkyubo"
+        data-name="北墳丘墓"
+        data-description="歴代の有力者たちが眠る場所。"
+        data-link="kita-funkyubo.html">
+        北墳丘墓
+      </button>
 
-   <button class="pin pin1" onclick="openPopup('南内郭','説明')"></button>
-    <button class="pin pin2" onclick="openPopup('北内郭','説明')"></button>
-    <button class="pin pin3" onclick="openPopup('北墳丘墓','説明')"></button>
-    <button class="pin pin4" onclick="openPopup('甕棺墓列','説明')"></button>
-    <button class="pin pin5" onclick="openPopup('中のムラ','説明')"></button>
-    <button class="pin pin6" onclick="openPopup('倉と市','説明')"></button>
-    <button class="pin pin7" onclick="openPopup('南のムラ','説明')"></button>
-  </div>
+      <button class="map-pin pin-kamekan"
+        data-name="甕棺墓列"
+        data-description="甕棺を使った墓が並ぶ場所。"
+        data-link="kamekan-boretsu.html">
+        甕棺墓列
+      </button>
 
-</div>
+      <button class="map-pin pin-kita"
+        data-name="北内郭"
+        data-description="政治や宗教の中心となった場所。"
+        data-link="kita-naikaku.html">
+        北内郭
+      </button>
 
-<div id="popup" class="popup">
-  <div class="popup-box">
-    <button class="close-button" onclick="closePopup()">×</button>
-    <h2 id="popup-title"></h2>
-    <p id="popup-text"></p>
-  </div>
-</div>
+      <button class="map-pin pin-naka"
+        data-name="中のムラ"
+        data-description="弥生時代の人々の暮らしを感じられる場所。"
+        data-link="naka-mura.html">
+        中のムラ
+      </button>
 
-<script>
-function openPopup(title, text) {
-  document.getElementById("popup-title").textContent = title;
-  document.getElementById("popup-text").textContent = text;
-  document.getElementById("popup").classList.add("show");
-}
+      <button class="map-pin pin-minami"
+        data-name="南内郭"
+        data-description="支配者たちが暮らした場所。"
+        data-link="minami-naikaku.html">
+        南内郭
+      </button>
 
-function closePopup() {
-  document.getElementById("popup").classList.remove("show");
-}
-</script>
+      <button class="map-pin pin-kura"
+        data-name="倉と市"
+        data-description="物資の保管や交流に関わる場所。"
+        data-link="kura-to-ichi.html">
+        倉と市
+      </button>
 
+      <button class="map-pin pin-mura"
+        data-name="南のムラ"
+        data-description="人々の暮らしが広がっていた場所。"
+        data-link="minami-mura.html">
+        南のムラ
+      </button>
+
+    </div>
+
+    <section class="spot-card" id="spotCard" hidden
+      aria-live="polite">
+      <h2 id="spotName"></h2>
+      <p id="spotDescription"></p>
+      <a id="spotLink" class="detail-button" href="#">
+        詳しく見る →
+      </a>
+    </section>
+
+    <a href="menu.html" class="back-button">
+      メニューに戻る
+    </a>
+
+  </main>
+
+  <script>
+    const card = document.getElementById("spotCard");
+    const nameElement = document.getElementById("spotName");
+    const descriptionElement =
+      document.getElementById("spotDescription");
+    const linkElement = document.getElementById("spotLink");
+
+    document.querySelectorAll(".map-pin").forEach(pin => {
+      pin.addEventListener("click", () => {
+        nameElement.textContent = pin.dataset.name;
+        descriptionElement.textContent =
+          pin.dataset.description;
+        linkElement.href = pin.dataset.link + "?from=map";
+
+        card.hidden = false;
+
+        card.scrollIntoView({
+          behavior: window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches ? "instant" : "smooth",
+          block: "nearest"
+        });
+      });
+    });
+  </script>
 </body>
 </html>

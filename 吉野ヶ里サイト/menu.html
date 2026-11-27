@@ -10,12 +10,33 @@
     * {
       box-sizing: border-box;
     }
+* {
+  box-sizing: border-box;
+  }
 
+    /* メニュー画面のフェードイン */
     body {
-      margin: 0;
+     margin: 0;
       background-color: #71665f;
       font-family: sans-serif;
+     animation: menuFadeIn 0.8s ease-out both;
     }
+
+    @keyframes menuFadeIn {
+     from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+    /* 動きを減らす設定の人にはアニメーションを表示しない */
+    @media (prefers-reduced-motion: reduce) {
+     body {
+     animation: none;   
+    }
+ }
 
     .menu-page {
       position: relative;
@@ -54,6 +75,7 @@
       border-radius: 45px;
      text-align: center;
      cursor: pointer;
+     transform: translateY(-300px);
     }
 
     .menu-button strong {
